@@ -22,4 +22,12 @@ public class HealthController {
             "version", "1.0.0"
         );
     }
+    @GetMapping("/")
+    public Map<String, String> home() {
+        return Map.of(
+            "message", "Welcome to Self-Healing CI/CD Platform",
+            "status", "Running",
+            "version", "1.0.0"
+        );
+    }
 }
