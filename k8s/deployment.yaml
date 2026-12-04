@@ -1,0 +1,41 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: self-healing-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: self-healing-app
+
+  template:
+    metadata:
+      labels:
+        app: self-healing-app
+
+    spec:
+      containers:
+        - name: self-healing-app
+          image: self-healing-app:v3
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8080
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15

@@ -2,3 +2,6 @@ target/
 *.class
 .idea/
 .vscode/
+# Grafana database backups
+*.db
+*.backup
