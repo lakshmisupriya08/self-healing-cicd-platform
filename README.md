@@ -68,7 +68,7 @@ flowchart TD
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/<your-username>/self-healing-cicd-platform.git
+   git clone https://github.com/lakshmisupriya08/self-healing-cicd-platform.git
    cd self-healing-cicd-platform
    ```
 
@@ -98,11 +98,23 @@ flowchart TD
 
 6. Check the application health:
 
+   Start port forwarding:
+
    ```bash
    kubectl port-forward deployment/self-healing-app 8080:8080
    ```
 
-   Open `http://localhost:8080/health` in your browser.
+   Open the following URL in your browser:
+
+   `http://localhost:8080/actuator/health`
+
+   Expected response:
+
+   ```json
+   {
+     "status": "UP"
+   }
+   ```
 
 ## Monitoring and Alerting
 
@@ -162,7 +174,7 @@ The application exposes a health endpoint to verify its status.
 **Endpoint:**
 
 ```text
-http://localhost:8080/health
+http://localhost:8080/actuator/health
 ```
 
 **Expected Response:**
